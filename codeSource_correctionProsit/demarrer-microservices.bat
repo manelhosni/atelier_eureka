@@ -48,11 +48,11 @@ start "Canditature [8085]" cmd /k "cd /d %~dp0codeSource_correctionProsit\backen
 goto MENU
 
 :JOB_H2
-start "Job [8082] (H2 Dev Mode)" cmd /k "cd /d %~dp0codeSource_correctionProsit\backend\backend\microservices\job && call mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=dev"
+start "Job [8082] (H2 Dev Mode)" cmd /k "cd /d %~dp0codeSource_correctionProsit\backend\backend\microservices\job && call mvnw.cmd ""-Dspring-boot.run.profiles=dev"" spring-boot:run"
 goto MENU
 
 :JOB_MYSQL
-start "Job [8082] (MySQL Mode)" cmd /k "cd /d %~dp0codeSource_correctionProsit\backend\backend\microservices\job && call mvnw.cmd spring-boot:run"
+start "Job [8082] (MySQL Mode)" cmd /k "cd /d %~dp0codeSource_correctionProsit\backend\backend\microservices\job && call mvnw.cmd ""-Dspring-boot.run.profiles=mysql"" spring-boot:run"
 goto MENU
 
 :MEETING

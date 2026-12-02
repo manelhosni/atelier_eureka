@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.6</version>
+        <version>3.2.5</version>
         <relativePath/>
     </parent>
 
@@ -36,6 +36,12 @@
     </dependencyManagement>
 
     <dependencies>
+        <!-- Gateway is reactive: include the Spring Boot runtime and WebFlux, not spring-boot-starter-web. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+
         <!-- Spring Cloud Gateway (WebFlux-based, PAS spring-boot-starter-web) -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>

@@ -71,10 +71,15 @@ public class GatewayConfig {
                         .path("/meeting/**", "/meetings/**", "/api/meetings/**")
                         .uri(meetingTarget))
 
-                // 5. Notification
+                // 5. Notification (dynamic & static)
                 .route("route-notification", r -> r
                         .path("/notification/**", "/notifications/**", "/api/notifications/**")
                         .uri(notificationTarget))
+                // Ajout d'une route statique supplémentaire sans préfixe "/static" pour les endpoints /api/notifications/**
+                .route("static-api-notification", r -> r
+                        .path("/api/notifications/**")
+                        .filters(f -> f.rewritePath("/api/notifications/(?<segment>.*)", "/api/notifications/${segment}"))
+                        .uri("http://localhost:8084"))
 
                 // =====================================================================
                 // ROUTES STATIQUES DÉDIÉES (Préfixe /static/ - toujours en port fixe)
@@ -91,9 +96,11 @@ public class GatewayConfig {
                         .filters(f -> f.rewritePath("/static/(?:canditature|candidature|cantitature)/(?<segment>.*)", "/${segment}"))
                         .uri("http://localhost:8085"))
 
-                .route("static-job-explicit", r -> r
-                        .path("/static/job/**", "/static/jobs/**")
-                        .filters(f -> f.rewritePath("/static/(?:job|jobs)/(?<segment>.*)", "/${segment}"))
+
+                // 5bis – route statique pour /static/job/api/jobs et ses sous‑chemins
+                .route("static-api-job", r -> r
+                        .path("/static/job/api/jobs", "/static/job/api/jobs/**")
+                        .filters(f -> f.rewritePath("/static/job/api/jobs(?<segment>/?.*)", "/api/jobs${segment}"))
                         .uri("http://localhost:8082"))
 
                 .route("static-meeting-explicit", r -> r
